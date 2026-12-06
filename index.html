@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0f1a">
+  <meta name="description" content="Elite Custom Couriers provides Auckland-focused last-mile courier and delivery services for businesses.">
+  <title>Elite Custom Couriers | Auckland Delivery, Done With Care</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --P: #005788;
+      --P2: #003d61;
+      --P3: #0a1628;
+      --A: #D4AF37;
+      --A2: #f5dc6e;
+      --S: #22EB57;
+      --W: #FFB000;
+      --C: #C63628;
+      --bg: #0a0f1a;
+      --bg2: #0d1626;
+      --bg3: #111c2e;
+      --panel: rgba(0,87,136,.14);
+      --bdr: rgba(0,87,136,.3);
+      --bdr2: rgba(212,175,55,.25);
+      --txt: #dce8f4;
+      --muted: #9aacc0;
+      --muted2: #6e88a0;
+      --max: 1160px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--txt); line-height: 1.6; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--A2); outline-offset: 3px; }
+    .skip-link { position: absolute; top: -60px; left: 1rem; z-index: 20; padding: .7rem 1rem; background: var(--A); color: var(--bg); border-radius: .5rem; }
+    .skip-link:focus { top: 1rem; }
+    .wrap { width: min(var(--max), calc(100% - 2.5rem)); margin-inline: auto; }
+    .topline { background: #080c14; border-bottom: 1px solid rgba(255,255,255,.07); color: var(--muted); font-size: .82rem; }
+    .topline-inner { min-height: 38px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .live-label { display: inline-flex; align-items: center; gap: .5rem; }
+    .dot { width: 8px; height: 8px; background: var(--S); border-radius: 50%; box-shadow: 0 0 12px rgba(34,235,87,.55); }
+    .clock { font-variant-numeric: tabular-nums; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(10,15,26,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--bdr); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .brand { display: inline-flex; gap: .8rem; align-items: center; text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; background: linear-gradient(145deg,var(--P),var(--P2)); border: 1px solid var(--bdr2); border-radius: 12px; color: var(--A2); font-weight: 900; }
+    .brand small { display: block; color: var(--muted); font-size: .67rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 1.7rem; }
+    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 600; text-decoration: none; }
+    .nav-links a:hover { color: var(--txt); }
+    .menu-button { display: none; border: 1px solid var(--bdr); border-radius: 10px; padding: .55rem .75rem; background: var(--bg3); color: var(--txt); }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 48px; padding: .75rem 1.15rem; border: 1px solid transparent; border-radius: 10px; background: var(--A); color: #12130d; font-weight: 800; text-decoration: none; transition: transform .18s ease, background .18s ease; }
+    .button:hover { background: var(--A2); transform: translateY(-2px); }
+    .button.secondary { background: transparent; border-color: var(--bdr2); color: var(--txt); }
+    .button.secondary:hover { background: var(--panel); }
+    .hero { position: relative; overflow: hidden; padding: clamp(4.5rem, 9vw, 8rem) 0 5.5rem; background: radial-gradient(ellipse at 82% 25%, rgba(0,87,136,.24), transparent 36%), linear-gradient(180deg,#0b1421,var(--bg)); }
+    .hero::after { content: ""; position: absolute; width: 430px; height: 430px; right: -120px; bottom: -240px; border: 1px solid rgba(212,175,55,.16); border-radius: 50%; box-shadow: 0 0 0 38px rgba(212,175,55,.025),0 0 0 78px rgba(212,175,55,.02); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem,6vw,5.5rem); align-items: center; position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: .55rem; color: var(--A2); text-transform: uppercase; letter-spacing: .15em; font-size: .76rem; font-weight: 800; }
+    h1 { max-width: 760px; margin: 1.2rem 0 1.1rem; font-size: clamp(2.8rem,6vw,5.4rem); line-height: 1.02; letter-spacing: -.065em; }
+    h1 span { color: var(--A); }
+    .hero-copy { max-width: 610px; color: var(--muted); font-size: clamp(1.05rem,2vw,1.2rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 1rem 1.7rem; margin-top: 2.3rem; color: var(--muted); font-size: .88rem; }
+    .trust-row span::before { content: "✓"; margin-right: .5rem; color: var(--S); font-weight: 900; }
+    .route-card { padding: 1.35rem; background: linear-gradient(160deg,rgba(17,28,46,.97),rgba(13,22,38,.96)); border: 1px solid var(--bdr); border-radius: 20px; box-shadow: 0 24px 80px rgba(0,0,0,.32); }
+    .route-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .route-head strong { display: block; font-size: 1.05rem; }
+    .route-head small, .route-step small { color: var(--muted); }
+    .status-pill { white-space: nowrap; border: 1px solid rgba(34,235,87,.25); background: rgba(34,235,87,.08); color: var(--S); border-radius: 99px; padding: .35rem .65rem; font-size: .72rem; font-weight: 800; letter-spacing: .06em; }
+    .route-map { position: relative; display: grid; gap: 1.2rem; padding: 1.5rem .3rem 1.3rem; }
+    .route-map::before { content: ""; position: absolute; top: 2rem; bottom: 2rem; left: 12px; border-left: 1px dashed rgba(212,175,55,.55); }
+    .route-step { position: relative; display: flex; gap: .9rem; align-items: flex-start; }
+    .route-node { z-index: 1; flex: 0 0 24px; width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--A); border-radius: 50%; background: var(--bg3); color: var(--A2); font-size: .7rem; }
+    .route-step strong { display: block; font-size: .93rem; }
+    .route-note { border-top: 1px solid rgba(255,255,255,.08); padding-top: .9rem; color: var(--muted2); font-size: .76rem; }
+    section { padding: 5.3rem 0; }
+    .section-heading { max-width: 700px; margin-bottom: 2.4rem; }
+    .section-heading h2 { margin: .55rem 0 .7rem; font-size: clamp(2rem,4vw,3rem); line-height: 1.1; letter-spacing: -.045em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .services { background: var(--bg2); border-block: 1px solid rgba(255,255,255,.045); }
+    .card-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+    .service-card { min-height: 225px; padding: 1.45rem; border: 1px solid var(--bdr); border-radius: 15px; background: linear-gradient(145deg,rgba(17,28,46,.85),rgba(13,22,38,.8)); }
+    .service-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--bdr2); color: var(--A2); font-size: 1.2rem; }
+    .service-card h3 { margin: 1rem 0 .45rem; font-size: 1.08rem; }
+    .service-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .why-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 4rem; align-items: center; }
+    .why-panel { padding: 1.7rem; border: 1px solid var(--bdr2); border-radius: 18px; background: linear-gradient(145deg,rgba(0,87,136,.17),rgba(17,28,46,.78)); }
+    .why-panel h3 { margin: 0 0 1rem; font-size: 1.35rem; }
+    .feature-list { display: grid; gap: 1.15rem; }
+    .feature { display: flex; gap: .9rem; }
+    .feature-check { flex: 0 0 28px; height: 28px; display: grid; place-items: center; color: var(--S); background: rgba(34,235,87,.1); border-radius: 50%; font-weight: 900; }
+    .feature strong { display: block; margin-bottom: .15rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .coverage { background: linear-gradient(120deg,#0d1726,#101b2a); border-block: 1px solid var(--bdr); }
+    .coverage-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .coverage-inner h2 { margin: .5rem 0; font-size: clamp(1.8rem,4vw,2.7rem); letter-spacing: -.04em; }
+    .coverage-inner p { max-width: 620px; margin: 0; color: var(--muted); }
+    .area-tags { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.2rem; }
+    .area-tags span { border: 1px solid var(--bdr); border-radius: 99px; padding: .35rem .7rem; color: var(--txt); font-size: .8rem; }
+    .contact { background: var(--bg); }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 3.5rem; align-items: start; }
+    .contact-copy p { color: var(--muted); }
+    .contact-card { padding: 1.6rem; border: 1px solid var(--bdr); border-radius: 18px; background: var(--bg3); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: grid; gap: .4rem; }
+    .field.full { grid-column: 1 / -1; }
+    label { color: var(--muted); font-size: .84rem; font-weight: 700; }
+    input, select, textarea { width: 100%; border: 1px solid rgba(154,172,192,.23); border-radius: 9px; background: #0b1421; color: var(--txt); padding: .75rem .8rem; }
+    textarea { min-height: 115px; resize: vertical; }
+    .form-hint { color: var(--muted2); font-size: .76rem; margin: .8rem 0 1rem; }
+    .form-result { display: none; margin-top: 1rem; padding: .9rem; border: 1px solid rgba(34,235,87,.28); border-radius: 9px; background: rgba(34,235,87,.08); color: var(--txt); }
+    .form-result.visible { display: block; }
+    footer { border-top: 1px solid var(--bdr); background: #080c14; padding: 2rem 0; color: var(--muted); font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .footer-inner a { color: var(--muted); text-decoration: none; }
+    .footer-inner a:hover { color: var(--A2); }
+    .footer-brand { color: var(--txt); font-weight: 800; }
+    @media (max-width: 850px) {
+      .hero-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 2.5rem; }
+      .route-card { max-width: 560px; }
+      .why-grid, .contact-grid { gap: 2rem; }
+      .coverage-inner { align-items: flex-start; flex-direction: column; }
+      .card-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--max), calc(100% - 1.5rem)); }
+      .topline-inner { min-height: 34px; font-size: .72rem; }
+      .nav { min-height: 66px; }
+      .brand { font-size: .9rem; }
+      .brand-mark { width: 38px; height: 38px; }
+      .menu-button { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 1rem 1.25rem 1.25rem; flex-direction: column; align-items: stretch; gap: 1rem; background: var(--bg2); border-bottom: 1px solid var(--bdr); }
+      .nav-links.open { display: flex; }
+      .nav-links .button { width: 100%; }
+      .hero { padding: 4rem 0 3.5rem; }
+      h1 { font-size: clamp(2.65rem,13vw,4.2rem); }
+      section { padding: 3.8rem 0; }
+      .card-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .trust-row { gap: .7rem 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <span class="live-label"><span class="dot" aria-hidden="true"></span> Auckland-focused courier services</span>
+      <span class="clock" id="local-time" aria-label="Current Auckland time">Auckland time</span>
+    </div>
+  </div>
+  <header>
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Elite Custom Couriers home">
+        <span class="brand-mark" aria-hidden="true">EC</span>
+        <span>Elite Custom Couriers<small>Delivering with care</small></span>
+      </a>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">Why ECC</a>
+        <a href="#coverage">Coverage</a>
+        <a class="button" href="#contact">Request a quote <span aria-hidden="true">→</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Auckland last-mile delivery</span>
+          <h1>Your delivery.<br><span>Handled with care.</span></h1>
+          <p class="hero-copy">A dependable local courier partner for businesses that need thoughtful service, clear communication, and delivery solutions shaped around their operation.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">Talk to our team <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="#services">Explore services</a>
+          </div>
+          <div class="trust-row" aria-label="Service highlights"><span>Local Auckland focus</span><span>Business-friendly service</span><span>Custom delivery options</span></div>
+        </div>
+        <aside class="route-card" aria-label="Example delivery journey">
+          <div class="route-head">
+            <div><strong>Every delivery, considered</strong><small>Local service, personal attention</small></div>
+            <span class="status-pill">BUILT AROUND YOU</span>
+          </div>
+          <div class="route-map">
+            <div class="route-step"><span class="route-node" aria-hidden="true">01</span><div><strong>Understand your delivery needs</strong><small>We learn what matters to your business.</small></div></div>
+            <div class="route-step"><span class="route-node" aria-hidden="true">02</span><div><strong>Plan the right service</strong><small>Agree on a practical delivery approach.</small></div></div>
+            <div class="route-step"><span class="route-node" aria-hidden="true">03</span><div><strong>Deliver with care</strong><small>Keep your customers at the centre.</small></div></div>
+          </div>
+          <div class="route-note">Service overview only — this page does not display live vehicle or parcel tracking.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Courier services</span>
+          <h2>Flexible delivery for the way you work.</h2>
+          <p>From regular business runs to time-sensitive local deliveries, let’s find an option that fits your workflow and your customers.</p>
+        </div>
+        <div class="card-grid">
+          <article class="service-card"><span class="service-icon" aria-hidden="true">↗</span><h3>Last-mile delivery</h3><p>Local delivery support to help move parcels from your operation to the people waiting for them.</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">◷</span><h3>Same-day options</h3><p>Ask us about time-sensitive and same-day delivery requirements across our service area.</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">▣</span><h3>Business parcel runs</h3><p>Practical courier support for businesses with repeat, scheduled, or changing delivery needs.</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">⌖</span><h3>Local Auckland focus</h3><p>A locally focused service designed around the routes and needs of Auckland businesses.</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">◇</span><h3>Custom delivery plans</h3><p>Talk through your volumes, locations, and service expectations to explore a tailored approach.</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">✓</span><h3>Careful handling</h3><p>We aim to make the delivery experience straightforward for you and reassuring for your customers.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap why-grid">
+        <div>
+          <span class="eyebrow">A local partner</span>
+          <div class="section-heading" style="margin-bottom:0">
+            <h2>Good service is more than getting from A to B.</h2>
+            <p>Elite Custom Couriers is focused on helping Auckland businesses make delivery a positive part of their customer experience. We start by listening, then shape the service around the job.</p>
+          </div>
+        </div>
+        <div class="why-panel">
+          <h3>A straightforward way to get started</h3>
+          <div class="feature-list">
+            <div class="feature"><span class="feature-check" aria-hidden="true">✓</span><div><strong>Tell us what you need</strong><p>Share your delivery locations, timing, and typical parcel requirements.</p></div></div>
+            <div class="feature"><span class="feature-check" aria-hidden="true">✓</span><div><strong>Discuss a suitable approach</strong><p>We’ll follow up to understand the work and discuss possible service options.</p></div></div>
+            <div class="feature"><span class="feature-check" aria-hidden="true">✓</span><div><strong>Agree on the details</strong><p>Confirm availability, coverage, service expectations, and pricing before work begins.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="coverage" id="coverage">
+      <div class="wrap coverage-inner">
+        <div>
+          <span class="eyebrow">Where we work</span>
+          <h2>Auckland, with local knowledge.</h2>
+          <p>We’re building a courier service for Auckland businesses. Tell us your pickup and delivery suburbs so we can confirm current availability and coverage for your request.</p>
+          <div class="area-tags" aria-label="Example Auckland areas"><span>Central Auckland</span><span>South Auckland</span><span>West Auckland</span><span>East Auckland</span></div>
+        </div>
+        <a class="button secondary" href="#contact">Check your area <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Start a conversation</span>
+          <h2 style="font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.045em">Tell us about your delivery needs.</h2>
+          <p>Share a few details and we’ll help you work out the next step. Please don’t include sensitive or payment information.</p>
+          <p><strong>Elite Custom Couriers</strong><br>Auckland, New Zealand</p>
+        </div>
+        <form class="contact-card" id="quote-form">
+          <div class="form-grid">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="business">Business</label><input id="business" name="business" autocomplete="organization"></div>
+            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="service">What do you need?</label><select id="service" name="service"><option value="">Choose a service</option><option>Regular business deliveries</option><option>Same-day delivery enquiry</option><option>Custom courier service</option><option>Other delivery enquiry</option></select></div>
+            <div class="field full"><label for="details">Pickup, delivery area, and details</label><textarea id="details" name="details" placeholder="Tell us about locations, timing, and parcel needs."></textarea></div>
+          </div>
+          <p class="form-hint">Demo form: no information is transmitted or stored. Connect a secure form service before accepting real enquiries.</p>
+          <button class="button" type="submit">Prepare enquiry <span aria-hidden="true">→</span></button>
+          <div class="form-result" id="form-result" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><span class="footer-brand">Elite Custom Couriers</span><br><span>Locally focused courier services · Auckland, NZ</span></div>
+      <div>© <span id="year"></span> Elite Custom Couriers · <a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <script>
+    const timeLabel = document.getElementById('local-time');
+    const updateTime = () => {
+      timeLabel.textContent = new Intl.DateTimeFormat('en-NZ', {
+        timeZone: 'Pacific/Auckland', hour: 'numeric', minute: '2-digit', second: '2-digit'
+      }).format(new Date()) + ' Auckland time';
+    };
+    updateTime();
+    window.setInterval(updateTime, 1000);
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuButton = document.getElementById('menu-button');
+    const navLinks = document.getElementById('nav-links');
+    menuButton.addEventListener('click', () => {
+      const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!expanded));
+      navLinks.classList.toggle('open', !expanded);
+    });
+    navLinks.addEventListener('click', event => {
+      if (event.target.closest('a')) {
+        menuButton.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('open');
+      }
+    });
+
+    document.getElementById('quote-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const result = document.getElementById('form-result');
+      result.textContent = `Thanks, ${data.get('name')}. This demo form is not connected yet, so your enquiry has not been sent. Please connect a secure form endpoint before launch.`;
+      result.classList.add('visible');
+    });
+  </script>
+</body>
+</html>
