@@ -277,42 +277,44 @@
       <div class="wrap">
         <div class="section-heading">
           <span class="eyebrow">ECC Super Agent</span>
-          <h2>Every job gets a dedicated operations agent.</h2>
-          <p>The agent coordinates the route, contractor availability, carrier handoffs, delivery instructions, and status updates for one job.</p>
+          <h2>A precise agent plan for every job.</h2>
+          <p>Define clear responsibilities, inputs, and human approval points. This section is a workflow prototype—not a live AI dispatcher or booking system.</p>
         </div>
         <div class="agent-grid">
           <article class="agent-panel" aria-label="Job route map">
             <div class="agent-head">
-              <div><strong id="agent-job-title">Job agent ready</strong><small id="agent-job-subtitle">ECC-AUK-NEW · Demo route</small></div>
-              <span class="status-pill" id="agent-status">WAITING FOR JOB</span>
+              <div><strong id="agent-job-title">Job workflow preview</strong><small id="agent-job-subtitle">No job created · Map is illustrative only</small></div>
+              <span class="status-pill" id="agent-status">PREVIEW ONLY</span>
             </div>
-            <div class="map-board" aria-label="Illustrative route map">
+            <div class="map-board" aria-label="Schematic pickup-to-drop-off route; not a real map">
               <div class="map-line" aria-hidden="true"></div>
-              <div class="map-stop pickup"><strong>Pickup</strong><small id="pickup-summary">Enter pickup address</small></div>
-              <div class="map-stop dropoff"><strong>Drop-off</strong><small id="dropoff-summary">Enter delivery address</small></div>
+              <div class="map-stop pickup"><strong>Pickup · Stop 1</strong><small id="pickup-summary">Not geocoded</small></div>
+              <div class="map-stop dropoff"><strong>Drop-off · Stop 2</strong><small id="dropoff-summary">Not geocoded</small></div>
             </div>
+            <p class="form-hint" style="margin:0 1.25rem 1.25rem">Schematic only: no geocoding, live map tiles, traffic, or vehicle location.</p>
           </article>
           <aside class="agent-side">
             <article class="agent-card">
-              <h3>Agent duties</h3>
-              <ul class="duty-list">
-                <li>Validate pickup, delivery, and parcel details</li>
-                <li>Check coverage and contractor availability</li>
-                <li>Optimize the route and preserve pickup time</li>
-                <li>Prepare proof-of-delivery and customer updates</li>
+              <h3>Dedicated roles for each job</h3>
+              <ul class="handoff-list">
+                <li><strong>Job coordinator · owns intake, validates required details, routes exceptions to a dispatcher</strong><span class="handoff-state">Intake</span></li>
+                <li><strong>Route planner · proposes pickup-before-drop-off order using verified coordinates, windows, and vehicle capacity</strong><span class="handoff-state">Proposes</span></li>
+                <li><strong>Contractor matcher · checks zone, vehicle, availability, and service fit; dispatcher confirms assignment</strong><span class="handoff-state">Recommends</span></li>
+                <li><strong>Carrier liaison · requests a partner handoff for uncovered areas or unsupported parcel needs</strong><span class="handoff-state">Escalates</span></li>
+                <li><strong>Customer & delivery agent · sends approved updates and records proof only after a real delivery</strong><span class="handoff-state">On status</span></li>
               </ul>
               <div class="agent-actions">
-                <button class="mini-button" type="button" id="optimize-route">Optimize route</button>
+                <button class="mini-button" type="button" id="optimize-route">Review route requirements</button>
               </div>
               <div class="optimization-result" id="optimization-result" role="status" aria-live="polite"></div>
             </article>
             <article class="agent-card">
-              <h3>Collaboration & handoffs</h3>
+              <h3>Human handoff rules</h3>
               <ul class="handoff-list">
-                <li><strong>Job dispatcher</strong><span class="handoff-state">Available</span></li>
-                <li><strong>Route contractor</strong><span class="handoff-state" id="contractor-state">Match pending</span></li>
-                <li><strong>Carrier network</strong><span class="handoff-state">Fallback ready</span></li>
-                <li><strong>Customer</strong><span class="handoff-state" id="customer-state">Awaiting request</span></li>
+                <li><strong>Dispatcher · ambiguous address, exception, assignment, or any price/time change</strong><span class="handoff-state">Approves</span></li>
+                <li><strong>Contractor · accepted assignment, pickup, in-transit, delivery, or failed attempt</strong><span class="handoff-state" id="contractor-state">Not matched</span></li>
+                <li><strong>Carrier partner · confirmed coverage, capacity, service level, and customer consent</strong><span class="handoff-state">Not connected</span></li>
+                <li><strong>Customer · request receipt and confirmed booking/status events only</strong><span class="handoff-state" id="customer-state">Not contacted</span></li>
               </ul>
             </article>
           </aside>
@@ -442,31 +444,30 @@
       if (path === 'booking') {
         const pickup = data.get('pickup') || 'Pickup address pending';
         const dropoff = data.get('dropoff') || 'Delivery address pending';
-        const jobId = `ECC-AUK-${Math.floor(1000 + Math.random() * 9000)}`;
-        document.getElementById('agent-job-title').textContent = `Dedicated agent · ${jobId}`;
-        document.getElementById('agent-job-subtitle').textContent = `${data.get('parcel') || 'Parcel'} · ${data.get('pickupDate') || 'Date pending'}`;
-        document.getElementById('pickup-summary').textContent = pickup;
-        document.getElementById('dropoff-summary').textContent = dropoff;
-        document.getElementById('agent-status').textContent = 'JOB CREATED';
-        document.getElementById('contractor-state').textContent = 'Matching';
-        document.getElementById('customer-state').textContent = 'Details ready';
+        document.getElementById('agent-job-title').textContent = 'Delivery request preview';
+        document.getElementById('agent-job-subtitle').textContent = `${data.get('parcel') || 'Parcel'} · ${data.get('pickupDate') || 'Date pending'} · not saved`;
+        document.getElementById('pickup-summary').textContent = pickup ? 'Address entered · not geocoded' : 'Address needed';
+        document.getElementById('dropoff-summary').textContent = dropoff ? 'Address entered · not geocoded' : 'Address needed';
+        document.getElementById('agent-status').textContent = 'PREVIEW ONLY';
+        document.getElementById('contractor-state').textContent = 'Not matched';
+        document.getElementById('customer-state').textContent = 'Not contacted';
         document.getElementById('optimization-result').classList.remove('visible');
         document.getElementById('job-agent').scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
-        document.getElementById('agent-job-title').textContent = path === 'carrier' ? 'Carrier partnership intake agent' : 'Contractor onboarding agent';
-        document.getElementById('agent-job-subtitle').textContent = 'Application agent · Handoff preparation';
-        document.getElementById('agent-status').textContent = 'APPLICATION READY';
-        document.getElementById('contractor-state').textContent = path === 'contractor' ? 'Onboarding' : 'Carrier review';
-        document.getElementById('customer-state').textContent = 'Submission review';
+        document.getElementById('agent-job-title').textContent = path === 'carrier' ? 'Carrier intake preview' : 'Contractor onboarding preview';
+        document.getElementById('agent-job-subtitle').textContent = 'Not submitted or saved';
+        document.getElementById('agent-status').textContent = 'PREVIEW ONLY';
+        document.getElementById('contractor-state').textContent = 'Not matched';
+        document.getElementById('customer-state').textContent = 'Not contacted';
         document.getElementById('job-agent').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
 
     document.getElementById('optimize-route').addEventListener('click', () => {
       const result = document.getElementById('optimization-result');
-      result.textContent = 'Route review complete: suggested pickup-first sequence, lower-risk suburbs grouped, and a 12-minute time-window saving estimate.';
+      result.textContent = 'Requirements for a real route recommendation: geocoded stops, requested time windows, parcel dimensions and weight, vehicle capacity, contractor availability, and current travel times. None are connected here, so no optimized route, distance, or time estimate is produced.';
       result.classList.add('visible');
-      document.getElementById('agent-status').textContent = 'ROUTE OPTIMIZED';
+      document.getElementById('agent-status').textContent = 'REQUIREMENTS ONLY';
     });
   </script>
 </body>
