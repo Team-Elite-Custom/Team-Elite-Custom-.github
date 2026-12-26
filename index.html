@@ -140,6 +140,12 @@
     .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 3.5rem; align-items: start; }
     .contact-copy p { color: var(--muted); }
     .contact-card { padding: 1.6rem; border: 1px solid var(--bdr); border-radius: 18px; background: var(--bg3); }
+    .progress-list { display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:0 0 1.25rem;padding:0;list-style:none; }
+    .progress-list li { padding:.65rem .75rem;border-bottom:2px solid var(--bdr);color:var(--muted2);font-size:.78rem;font-weight:800; }
+    .progress-list li[aria-current="step"] { border-color:var(--A);color:var(--A2); }
+    .wizard-step-title { margin:0 0 .9rem;font-size:1rem; }
+    .wizard-nav { display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-top:1rem; }
+    .review-summary { padding:.9rem 1rem;border:1px solid var(--bdr);border-radius:9px;background:#0b1421;color:var(--muted); }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .path-selector { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 1.25rem; padding: 0; border: 0; }
     .path-selector legend { width: 100%; margin-bottom: .65rem; color: var(--txt); font-weight: 800; }
@@ -325,22 +331,34 @@
     <section class="contact" id="contact">
       <div class="wrap contact-grid">
         <div class="contact-copy">
-          <span class="eyebrow">One short form</span>
+          <span class="eyebrow">Three clear steps</span>
           <h2 style="font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.045em">Let’s get you started.</h2>
-          <p>Select a path to see only the details needed for that request. Please don’t include payment or other sensitive information.</p>
+          <p>Choose a path, enter only the relevant details, then review a local preview. No account is needed for a delivery request.</p>
           <p><strong>Elite Custom Couriers</strong><br>Auckland, New Zealand</p>
         </div>
         <form class="contact-card" id="quote-form">
-          <fieldset class="path-selector">
-            <legend>What do you want to do?</legend>
-            <label><input type="radio" name="path" value="booking" checked> Book a delivery</label>
-            <label><input type="radio" name="path" value="carrier"> Carrier partner</label>
-            <label><input type="radio" name="path" value="contractor"> Local contractor</label>
-          </fieldset>
-          <div class="form-grid">
-            <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
-            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+          <ol class="progress-list" aria-label="Request progress">
+            <li aria-current="step">1. Contact</li>
+            <li>2. Details</li>
+            <li>3. Review</li>
+          </ol>
+          <section class="wizard-step" data-step="0" aria-labelledby="step-contact-title">
+            <h3 class="wizard-step-title" id="step-contact-title">Your contact details</h3>
+            <fieldset class="path-selector">
+              <legend>What do you want to do?</legend>
+              <label><input type="radio" name="path" value="booking" checked> Book a delivery</label>
+              <label><input type="radio" name="path" value="carrier"> Carrier partner</label>
+              <label><input type="radio" name="path" value="contractor"> Local contractor</label>
+            </fieldset>
+            <div class="form-grid">
+              <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+            </div>
+          </section>
+          <section class="wizard-step" data-step="1" aria-labelledby="step-details-title" hidden>
+            <h3 class="wizard-step-title" id="step-details-title">Request details</h3>
+            <div class="form-grid">
             <div class="field" data-path-field="booking"><label for="pickup">Pickup street address and suburb</label><input id="pickup" name="pickup" autocomplete="street-address" required></div>
             <div class="field" data-path-field="booking"><label for="dropoff">Delivery street address and suburb</label><input id="dropoff" name="dropoff" required></div>
             <div class="field" data-path-field="booking"><label for="pickup-date">Preferred pickup date</label><input id="pickup-date" name="pickupDate" type="date" required></div>
@@ -352,9 +370,19 @@
             <div class="field" data-path-field="contractor" hidden><label for="contractor-area">Preferred work area</label><select id="contractor-area" name="contractorArea"><option value="">Choose an area</option><option>Central Auckland</option><option>South Auckland</option><option>West Auckland</option><option>East Auckland</option><option>North Auckland</option><option>Multiple Auckland areas</option></select></div>
             <div class="field" data-path-field="contractor" hidden><label for="vehicle">Vehicle type</label><select id="vehicle" name="vehicle"><option value="">Choose a vehicle</option><option>Car</option><option>Van</option><option>Truck</option><option>Other</option></select></div>
             <div class="field full" data-path-field="carrier contractor" hidden><label for="partner-notes">A little more about your interest <span>(optional)</span></label><textarea id="partner-notes" name="partnerNotes" placeholder="Availability, delivery capacity, or relevant experience." data-optional></textarea></div>
+            </div>
+          </section>
+          <section class="wizard-step" data-step="2" aria-labelledby="step-review-title" hidden>
+            <h3 class="wizard-step-title" id="step-review-title">Review your request preview</h3>
+            <p class="review-summary" id="review-summary">Your selected path and relevant details will be summarized here.</p>
+            <p class="form-hint">Preview only. Your contact details and addresses are not sent or saved.</p>
+          </section>
+          <p class="form-hint">Demo only: this page is not connected to booking, email, dispatch, or application services.</p>
+          <div class="wizard-nav">
+            <button class="mini-button" type="button" id="previous-step" hidden>Back</button>
+            <button class="button" type="button" id="next-step">Continue to delivery details →</button>
+            <button class="button" type="submit" id="submit-button" hidden>Show preview (not sent)</button>
           </div>
-          <p class="form-hint">This form is a preview and isn’t connected yet. Submitting it will not send or save your details, and does not confirm a booking.</p>
-          <button class="button" type="submit" id="submit-button">Continue with delivery request <span aria-hidden="true">→</span></button>
           <div class="form-result" id="form-result" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -394,11 +422,37 @@
 
     const quoteForm = document.getElementById('quote-form');
     const submitButton = document.getElementById('submit-button');
+    const nextStepButton = document.getElementById('next-step');
+    const previousStepButton = document.getElementById('previous-step');
+    const wizardSteps = [...quoteForm.querySelectorAll('.wizard-step')];
+    const progressItems = [...quoteForm.querySelectorAll('.progress-list li')];
     const pathFields = [...quoteForm.querySelectorAll('[data-path-field]')];
-    const pathLabels = {
-      booking: 'Continue with delivery request',
-      carrier: 'Continue with carrier application',
-      contractor: 'Continue with contractor application'
+    const nextLabels = {
+      booking: 'Continue to delivery details →',
+      carrier: 'Continue to carrier details →',
+      contractor: 'Continue to contractor details →'
+    };
+    let activeStep = 0;
+    const selectedPath = () => new FormData(quoteForm).get('path');
+    const renderStep = () => {
+      wizardSteps.forEach((step, index) => { step.hidden = index !== activeStep; });
+      progressItems.forEach((item, index) => {
+        if (index === activeStep) item.setAttribute('aria-current', 'step');
+        else item.removeAttribute('aria-current');
+      });
+      previousStepButton.hidden = activeStep === 0;
+      nextStepButton.hidden = activeStep === wizardSteps.length - 1;
+      submitButton.hidden = activeStep !== wizardSteps.length - 1;
+    };
+    const updateReview = () => {
+      const path = selectedPath();
+      const data = new FormData(quoteForm);
+      const lines = {
+        booking: `Delivery request · ${data.get('parcel') || 'Parcel size not selected'} · pickup date ${data.get('pickupDate') || 'not selected'} · pickup and drop-off addresses entered but not repeated here.`,
+        carrier: `Carrier partner · ${data.get('carrierBusiness') || 'Business not provided'} · ${data.get('carrierService') || 'Service not selected'} · ${data.get('carrierArea') || 'Coverage not selected'}.`,
+        contractor: `Contractor interest · ${data.get('contractorArea') || 'Work area not selected'} · ${data.get('vehicle') || 'Vehicle not selected'}.`
+      };
+      document.getElementById('review-summary').textContent = lines[path];
     };
     const setPath = path => {
       quoteForm.querySelector(`input[name="path"][value="${path}"]`).checked = true;
@@ -409,7 +463,7 @@
           input.required = visible && !input.hasAttribute('data-optional');
         });
       });
-      submitButton.textContent = pathLabels[path] + ' →';
+      nextStepButton.textContent = nextLabels[path];
       document.getElementById('form-result').classList.remove('visible');
     };
     quoteForm.querySelectorAll('input[name="path"]').forEach(input => {
@@ -429,16 +483,32 @@
       String(today.getDate()).padStart(2, '0')
     ].join('-');
     setPath('booking');
+    renderStep();
+
+    nextStepButton.addEventListener('click', () => {
+      const currentControls = wizardSteps[activeStep].querySelectorAll('input, select, textarea');
+      const invalidControl = [...currentControls].find(control => control.required && !control.checkValidity());
+      if (invalidControl) {
+        invalidControl.reportValidity();
+        return;
+      }
+      activeStep = Math.min(activeStep + 1, wizardSteps.length - 1);
+      if (activeStep === wizardSteps.length - 1) updateReview();
+      renderStep();
+    });
+    previousStepButton.addEventListener('click', () => {
+      activeStep = Math.max(activeStep - 1, 0);
+      renderStep();
+    });
 
     quoteForm.addEventListener('submit', event => {
       event.preventDefault();
-      const form = event.currentTarget;
-      if (!form.reportValidity()) return;
-      const path = new FormData(form).get('path');
-      const data = new FormData(form);
+      if (activeStep !== wizardSteps.length - 1) return;
+      const path = selectedPath();
+      const data = new FormData(quoteForm);
       const result = document.getElementById('form-result');
       const action = path === 'booking' ? 'delivery request' : path === 'carrier' ? 'carrier application' : 'contractor application';
-      result.textContent = `Preview only: your ${action} has not been sent or saved. This page needs a secure submission service before we can receive it.`;
+      result.textContent = `Preview only: your ${action} has not been sent or saved. Connect a secure submission service before ECC can receive it.`;
       result.classList.add('visible');
 
       if (path === 'booking') {
