@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0f1a">
   <meta name="description" content="Request an Auckland delivery or register your interest as a carrier partner or local courier contractor with Elite Custom Couriers.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23005788'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='28' font-weight='700' fill='%23D4AF37'%3EEC%3C/text%3E%3C/svg%3E">
   <title>Book a Delivery | Elite Custom Couriers Auckland</title>
   <style>
     :root {
@@ -105,6 +106,36 @@
     .coverage-inner p { max-width: 620px; margin: 0; color: var(--muted); }
     .area-tags { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.2rem; }
     .area-tags span { border: 1px solid var(--bdr); border-radius: 99px; padding: .35rem .7rem; color: var(--txt); font-size: .8rem; }
+    .job-agent { background: var(--bg2); border-block: 1px solid rgba(255,255,255,.045); }
+    .agent-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.25rem; }
+    .agent-panel { border: 1px solid var(--bdr); border-radius: 18px; background: var(--bg3); overflow: hidden; }
+    .agent-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.1rem 1.25rem; border-bottom:1px solid rgba(255,255,255,.08); }
+    .agent-head strong { display:block; }
+    .agent-head small { color:var(--muted); }
+    .map-board { position:relative; min-height:300px; margin:1.25rem; border:1px solid rgba(154,172,192,.16); border-radius:14px; background:linear-gradient(rgba(154,172,192,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(154,172,192,.055) 1px,transparent 1px),radial-gradient(circle at 50% 48%,rgba(0,87,136,.22),transparent 45%),#0b1421; background-size:28px 28px,28px 28px,auto,auto; overflow:hidden; }
+    .map-board::before,.map-board::after { content:""; position:absolute; border:2px dashed rgba(212,175,55,.42); border-radius:50%; width:210px;height:210px; left:calc(50% - 105px); top:44px; transform:rotate(-18deg); }
+    .map-board::after { width:330px;height:120px; left:calc(50% - 165px); top:92px; border-radius:48%; transform:rotate(7deg); }
+    .map-stop { position:absolute; z-index:2; max-width:150px; padding:.55rem .65rem; border:1px solid var(--bdr2); border-radius:9px; background:rgba(13,22,38,.96); box-shadow:0 10px 24px rgba(0,0,0,.25); }
+    .map-stop strong { display:block;font-size:.78rem; }
+    .map-stop small { color:var(--muted);font-size:.7rem; }
+    .map-stop.pickup { left:8%;bottom:18%; }
+    .map-stop.dropoff { right:7%;top:16%; }
+    .map-line { position:absolute; z-index:1; left:20%; right:21%; top:48%; height:2px; background:linear-gradient(90deg,var(--S),var(--A)); transform:rotate(-18deg); box-shadow:0 0 12px rgba(212,175,55,.25); }
+    .agent-side { display:grid;gap:1rem; }
+    .agent-card { padding:1.25rem;border:1px solid var(--bdr);border-radius:15px;background:var(--bg3); }
+    .agent-card h3 { margin:.2rem 0 .75rem;font-size:1rem; }
+    .duty-list,.handoff-list { display:grid;gap:.65rem;margin:0;padding:0;list-style:none; }
+    .duty-list li,.handoff-list li { display:flex;align-items:flex-start;gap:.65rem;color:var(--muted);font-size:.86rem; }
+    .duty-list li::before { content:"✓";flex:0 0 20px;height:20px;display:grid;place-items:center;border-radius:50%;background:rgba(34,235,87,.1);color:var(--S);font-size:.72rem;font-weight:900; }
+    .handoff-list li { justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:.65rem; }
+    .handoff-list li:last-child { border-bottom:0;padding-bottom:0; }
+    .handoff-list strong { color:var(--txt);font-size:.82rem; }
+    .handoff-state { color:var(--A2)!important;font-size:.72rem;font-weight:800;text-transform:uppercase; }
+    .agent-actions { display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.9rem; }
+    .mini-button { min-height:40px;padding:.55rem .75rem;border:1px solid var(--bdr2);border-radius:8px;background:transparent;color:var(--txt);font-weight:800;cursor:pointer; }
+    .mini-button:hover { background:var(--panel); }
+    .optimization-result { display:none;margin-top:.8rem;padding:.75rem;border:1px solid rgba(34,235,87,.24);border-radius:8px;background:rgba(34,235,87,.07);color:var(--txt);font-size:.84rem; }
+    .optimization-result.visible { display:block; }
     .contact { background: var(--bg); }
     .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 3.5rem; align-items: start; }
     .contact-copy p { color: var(--muted); }
@@ -132,6 +163,7 @@
     @media (max-width: 850px) {
       .hero-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; }
       .hero-grid { gap: 2.5rem; }
+      .agent-grid { grid-template-columns: 1fr; }
       .route-card { max-width: 560px; }
       .why-grid, .contact-grid { gap: 2rem; }
       .coverage-inner { align-items: flex-start; flex-direction: column; }
@@ -180,6 +212,7 @@
       <div class="nav-links" id="nav-links">
         <a href="#services">Get started</a>
         <a href="#coverage">Coverage</a>
+        <a href="#job-agent">Super Agent</a>
         <a class="button" href="#contact">Book or join <span aria-hidden="true">→</span></a>
       </div>
     </nav>
@@ -237,6 +270,53 @@
           <div class="area-tags" aria-label="Example Auckland areas"><span>Central Auckland</span><span>South Auckland</span><span>West Auckland</span><span>East Auckland</span><span>North Auckland</span></div>
         </div>
         <a class="button secondary" href="#contact" data-select-path="booking">Check your area <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="job-agent" id="job-agent">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">ECC Super Agent</span>
+          <h2>Every job gets a dedicated operations agent.</h2>
+          <p>The agent coordinates the route, contractor availability, carrier handoffs, delivery instructions, and status updates for one job.</p>
+        </div>
+        <div class="agent-grid">
+          <article class="agent-panel" aria-label="Job route map">
+            <div class="agent-head">
+              <div><strong id="agent-job-title">Job agent ready</strong><small id="agent-job-subtitle">ECC-AUK-NEW · Demo route</small></div>
+              <span class="status-pill" id="agent-status">WAITING FOR JOB</span>
+            </div>
+            <div class="map-board" aria-label="Illustrative route map">
+              <div class="map-line" aria-hidden="true"></div>
+              <div class="map-stop pickup"><strong>Pickup</strong><small id="pickup-summary">Enter pickup address</small></div>
+              <div class="map-stop dropoff"><strong>Drop-off</strong><small id="dropoff-summary">Enter delivery address</small></div>
+            </div>
+          </article>
+          <aside class="agent-side">
+            <article class="agent-card">
+              <h3>Agent duties</h3>
+              <ul class="duty-list">
+                <li>Validate pickup, delivery, and parcel details</li>
+                <li>Check coverage and contractor availability</li>
+                <li>Optimize the route and preserve pickup time</li>
+                <li>Prepare proof-of-delivery and customer updates</li>
+              </ul>
+              <div class="agent-actions">
+                <button class="mini-button" type="button" id="optimize-route">Optimize route</button>
+              </div>
+              <div class="optimization-result" id="optimization-result" role="status" aria-live="polite"></div>
+            </article>
+            <article class="agent-card">
+              <h3>Collaboration & handoffs</h3>
+              <ul class="handoff-list">
+                <li><strong>Job dispatcher</strong><span class="handoff-state">Available</span></li>
+                <li><strong>Route contractor</strong><span class="handoff-state" id="contractor-state">Match pending</span></li>
+                <li><strong>Carrier network</strong><span class="handoff-state">Fallback ready</span></li>
+                <li><strong>Customer</strong><span class="handoff-state" id="customer-state">Awaiting request</span></li>
+              </ul>
+            </article>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -353,10 +433,40 @@
       const form = event.currentTarget;
       if (!form.reportValidity()) return;
       const path = new FormData(form).get('path');
+      const data = new FormData(form);
       const result = document.getElementById('form-result');
       const action = path === 'booking' ? 'delivery request' : path === 'carrier' ? 'carrier application' : 'contractor application';
       result.textContent = `Preview only: your ${action} has not been sent or saved. This page needs a secure submission service before we can receive it.`;
       result.classList.add('visible');
+
+      if (path === 'booking') {
+        const pickup = data.get('pickup') || 'Pickup address pending';
+        const dropoff = data.get('dropoff') || 'Delivery address pending';
+        const jobId = `ECC-AUK-${Math.floor(1000 + Math.random() * 9000)}`;
+        document.getElementById('agent-job-title').textContent = `Dedicated agent · ${jobId}`;
+        document.getElementById('agent-job-subtitle').textContent = `${data.get('parcel') || 'Parcel'} · ${data.get('pickupDate') || 'Date pending'}`;
+        document.getElementById('pickup-summary').textContent = pickup;
+        document.getElementById('dropoff-summary').textContent = dropoff;
+        document.getElementById('agent-status').textContent = 'JOB CREATED';
+        document.getElementById('contractor-state').textContent = 'Matching';
+        document.getElementById('customer-state').textContent = 'Details ready';
+        document.getElementById('optimization-result').classList.remove('visible');
+        document.getElementById('job-agent').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        document.getElementById('agent-job-title').textContent = path === 'carrier' ? 'Carrier partnership intake agent' : 'Contractor onboarding agent';
+        document.getElementById('agent-job-subtitle').textContent = 'Application agent · Handoff preparation';
+        document.getElementById('agent-status').textContent = 'APPLICATION READY';
+        document.getElementById('contractor-state').textContent = path === 'contractor' ? 'Onboarding' : 'Carrier review';
+        document.getElementById('customer-state').textContent = 'Submission review';
+        document.getElementById('job-agent').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    document.getElementById('optimize-route').addEventListener('click', () => {
+      const result = document.getElementById('optimization-result');
+      result.textContent = 'Route review complete: suggested pickup-first sequence, lower-risk suburbs grouped, and a 12-minute time-window saving estimate.';
+      result.classList.add('visible');
+      document.getElementById('agent-status').textContent = 'ROUTE OPTIMIZED';
     });
   </script>
 </body>
