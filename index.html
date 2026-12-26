@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0f1a">
-  <meta name="description" content="Elite Custom Couriers provides Auckland-focused last-mile courier and delivery services for businesses.">
-  <title>Elite Custom Couriers | Auckland Delivery, Done With Care</title>
+  <meta name="description" content="Request an Auckland delivery or register your interest as a carrier partner or local courier contractor with Elite Custom Couriers.">
+  <title>Book a Delivery | Elite Custom Couriers Auckland</title>
   <style>
     :root {
       color-scheme: dark;
@@ -85,6 +85,9 @@
     .services { background: var(--bg2); border-block: 1px solid rgba(255,255,255,.045); }
     .card-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
     .service-card { min-height: 225px; padding: 1.45rem; border: 1px solid var(--bdr); border-radius: 15px; background: linear-gradient(145deg,rgba(17,28,46,.85),rgba(13,22,38,.8)); }
+    .start-card { width: 100%; color: var(--txt); text-align: left; cursor: pointer; }
+    .start-card:hover, .start-card:focus-visible { border-color: var(--A); transform: translateY(-2px); }
+    .card-action { display: inline-block; margin-top: 1rem; color: var(--A2); font-weight: 800; }
     .service-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--bdr2); color: var(--A2); font-size: 1.2rem; }
     .service-card h3 { margin: 1rem 0 .45rem; font-size: 1.08rem; }
     .service-card p { margin: 0; color: var(--muted); font-size: .92rem; }
@@ -107,6 +110,12 @@
     .contact-copy p { color: var(--muted); }
     .contact-card { padding: 1.6rem; border: 1px solid var(--bdr); border-radius: 18px; background: var(--bg3); }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .path-selector { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 1.25rem; padding: 0; border: 0; }
+    .path-selector legend { width: 100%; margin-bottom: .65rem; color: var(--txt); font-weight: 800; }
+    .path-selector label { display: inline-flex; align-items: center; gap: .45rem; padding: .6rem .75rem; border: 1px solid var(--bdr); border-radius: 9px; background: #0b1421; color: var(--muted); cursor: pointer; }
+    .path-selector label:has(input:checked) { border-color: var(--A); background: var(--panel); color: var(--txt); }
+    .path-selector input { width: auto; accent-color: var(--A); }
+    [hidden] { display: none !important; }
     .field { display: grid; gap: .4rem; }
     .field.full { grid-column: 1 / -1; }
     label { color: var(--muted); font-size: .84rem; font-weight: 700; }
@@ -169,10 +178,9 @@
       </a>
       <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <div class="nav-links" id="nav-links">
-        <a href="#services">Services</a>
-        <a href="#about">Why ECC</a>
+        <a href="#services">Get started</a>
         <a href="#coverage">Coverage</a>
-        <a class="button" href="#contact">Request a quote <span aria-hidden="true">→</span></a>
+        <a class="button" href="#contact">Book or join <span aria-hidden="true">→</span></a>
       </div>
     </nav>
   </header>
@@ -183,24 +191,24 @@
         <div>
           <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Auckland last-mile delivery</span>
           <h1>Your delivery.<br><span>Handled with care.</span></h1>
-          <p class="hero-copy">A dependable local courier partner for businesses that need thoughtful service, clear communication, and delivery solutions shaped around their operation.</p>
+          <p class="hero-copy">Book a local delivery, partner as a carrier, or join our contractor network. Choose the path that fits and share only the details we need to get started.</p>
           <div class="hero-actions">
-            <a class="button" href="#contact">Talk to our team <span aria-hidden="true">→</span></a>
-            <a class="button secondary" href="#services">Explore services</a>
+            <a class="button" href="#contact" data-select-path="booking">Book a delivery <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="#services">Partner or contract</a>
           </div>
-          <div class="trust-row" aria-label="Service highlights"><span>Local Auckland focus</span><span>Business-friendly service</span><span>Custom delivery options</span></div>
+          <div class="trust-row" aria-label="Service highlights"><span>Auckland focused</span><span>No account needed for one-off requests</span><span>Clear next steps</span></div>
         </div>
         <aside class="route-card" aria-label="Example delivery journey">
           <div class="route-head">
-            <div><strong>Every delivery, considered</strong><small>Local service, personal attention</small></div>
-            <span class="status-pill">BUILT AROUND YOU</span>
+            <div><strong>A simple way to get started</strong><small>Choose a path. We’ll confirm availability.</small></div>
+            <span class="status-pill">AUCKLAND</span>
           </div>
           <div class="route-map">
-            <div class="route-step"><span class="route-node" aria-hidden="true">01</span><div><strong>Understand your delivery needs</strong><small>We learn what matters to your business.</small></div></div>
-            <div class="route-step"><span class="route-node" aria-hidden="true">02</span><div><strong>Plan the right service</strong><small>Agree on a practical delivery approach.</small></div></div>
-            <div class="route-step"><span class="route-node" aria-hidden="true">03</span><div><strong>Deliver with care</strong><small>Keep your customers at the centre.</small></div></div>
+            <div class="route-step"><span class="route-node" aria-hidden="true">01</span><div><strong>Tell us what you need</strong><small>Delivery booking or partner application.</small></div></div>
+            <div class="route-step"><span class="route-node" aria-hidden="true">02</span><div><strong>We check the details</strong><small>Coverage and availability are confirmed first.</small></div></div>
+            <div class="route-step"><span class="route-node" aria-hidden="true">03</span><div><strong>Agree before anything is booked</strong><small>No price or booking is confirmed on this page.</small></div></div>
           </div>
-          <div class="route-note">Service overview only — this page does not display live vehicle or parcel tracking.</div>
+          <div class="route-note">No live tracking or instant booking confirmation is available yet.</div>
         </aside>
       </div>
     </section>
@@ -208,37 +216,14 @@
     <section class="services" id="services">
       <div class="wrap">
         <div class="section-heading">
-          <span class="eyebrow">Courier services</span>
-          <h2>Flexible delivery for the way you work.</h2>
-          <p>From regular business runs to time-sensitive local deliveries, let’s find an option that fits your workflow and your customers.</p>
+          <span class="eyebrow">Get started</span>
+          <h2>What would you like to do?</h2>
+          <p>Choose one option. A one-off delivery request won’t need an account.</p>
         </div>
-        <div class="card-grid">
-          <article class="service-card"><span class="service-icon" aria-hidden="true">↗</span><h3>Last-mile delivery</h3><p>Local delivery support to help move parcels from your operation to the people waiting for them.</p></article>
-          <article class="service-card"><span class="service-icon" aria-hidden="true">◷</span><h3>Same-day options</h3><p>Ask us about time-sensitive and same-day delivery requirements across our service area.</p></article>
-          <article class="service-card"><span class="service-icon" aria-hidden="true">▣</span><h3>Business parcel runs</h3><p>Practical courier support for businesses with repeat, scheduled, or changing delivery needs.</p></article>
-          <article class="service-card"><span class="service-icon" aria-hidden="true">⌖</span><h3>Local Auckland focus</h3><p>A locally focused service designed around the routes and needs of Auckland businesses.</p></article>
-          <article class="service-card"><span class="service-icon" aria-hidden="true">◇</span><h3>Custom delivery plans</h3><p>Talk through your volumes, locations, and service expectations to explore a tailored approach.</p></article>
-          <article class="service-card"><span class="service-icon" aria-hidden="true">✓</span><h3>Careful handling</h3><p>We aim to make the delivery experience straightforward for you and reassuring for your customers.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="wrap why-grid">
-        <div>
-          <span class="eyebrow">A local partner</span>
-          <div class="section-heading" style="margin-bottom:0">
-            <h2>Good service is more than getting from A to B.</h2>
-            <p>Elite Custom Couriers is focused on helping Auckland businesses make delivery a positive part of their customer experience. We start by listening, then shape the service around the job.</p>
-          </div>
-        </div>
-        <div class="why-panel">
-          <h3>A straightforward way to get started</h3>
-          <div class="feature-list">
-            <div class="feature"><span class="feature-check" aria-hidden="true">✓</span><div><strong>Tell us what you need</strong><p>Share your delivery locations, timing, and typical parcel requirements.</p></div></div>
-            <div class="feature"><span class="feature-check" aria-hidden="true">✓</span><div><strong>Discuss a suitable approach</strong><p>We’ll follow up to understand the work and discuss possible service options.</p></div></div>
-            <div class="feature"><span class="feature-check" aria-hidden="true">✓</span><div><strong>Agree on the details</strong><p>Confirm availability, coverage, service expectations, and pricing before work begins.</p></div></div>
-          </div>
+        <div class="card-grid start-grid">
+          <button class="service-card start-card" type="button" data-select-path="booking"><span class="service-icon" aria-hidden="true">↗</span><h3>Book a delivery</h3><p>Share pickup, drop-off, parcel, and contact details. No customer account required.</p><span class="card-action">Start a delivery request →</span></button>
+          <button class="service-card start-card" type="button" data-select-path="carrier"><span class="service-icon" aria-hidden="true">▣</span><h3>Carrier partnership</h3><p>Tell us about your carrier business, service type, and Auckland coverage.</p><span class="card-action">Apply as a carrier →</span></button>
+          <button class="service-card start-card" type="button" data-select-path="contractor"><span class="service-icon" aria-hidden="true">⌖</span><h3>Local contractor</h3><p>Register your interest in courier work and the locations you can cover.</p><span class="card-action">Join the contractor network →</span></button>
         </div>
       </div>
     </section>
@@ -248,31 +233,46 @@
         <div>
           <span class="eyebrow">Where we work</span>
           <h2>Auckland, with local knowledge.</h2>
-          <p>We’re building a courier service for Auckland businesses. Tell us your pickup and delivery suburbs so we can confirm current availability and coverage for your request.</p>
-          <div class="area-tags" aria-label="Example Auckland areas"><span>Central Auckland</span><span>South Auckland</span><span>West Auckland</span><span>East Auckland</span></div>
+          <p>Choose your pickup and delivery areas in the form. We’ll need to confirm current coverage and availability before accepting a request.</p>
+          <div class="area-tags" aria-label="Example Auckland areas"><span>Central Auckland</span><span>South Auckland</span><span>West Auckland</span><span>East Auckland</span><span>North Auckland</span></div>
         </div>
-        <a class="button secondary" href="#contact">Check your area <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="#contact" data-select-path="booking">Check your area <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
     <section class="contact" id="contact">
       <div class="wrap contact-grid">
         <div class="contact-copy">
-          <span class="eyebrow">Start a conversation</span>
-          <h2 style="font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.045em">Tell us about your delivery needs.</h2>
-          <p>Share a few details and we’ll help you work out the next step. Please don’t include sensitive or payment information.</p>
+          <span class="eyebrow">One short form</span>
+          <h2 style="font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.045em">Let’s get you started.</h2>
+          <p>Select a path to see only the details needed for that request. Please don’t include payment or other sensitive information.</p>
           <p><strong>Elite Custom Couriers</strong><br>Auckland, New Zealand</p>
         </div>
         <form class="contact-card" id="quote-form">
+          <fieldset class="path-selector">
+            <legend>What do you want to do?</legend>
+            <label><input type="radio" name="path" value="booking" checked> Book a delivery</label>
+            <label><input type="radio" name="path" value="carrier"> Carrier partner</label>
+            <label><input type="radio" name="path" value="contractor"> Local contractor</label>
+          </fieldset>
           <div class="form-grid">
             <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
-            <div class="field"><label for="business">Business</label><input id="business" name="business" autocomplete="organization"></div>
             <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="service">What do you need?</label><select id="service" name="service"><option value="">Choose a service</option><option>Regular business deliveries</option><option>Same-day delivery enquiry</option><option>Custom courier service</option><option>Other delivery enquiry</option></select></div>
-            <div class="field full"><label for="details">Pickup, delivery area, and details</label><textarea id="details" name="details" placeholder="Tell us about locations, timing, and parcel needs."></textarea></div>
+            <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+            <div class="field" data-path-field="booking"><label for="pickup">Pickup street address and suburb</label><input id="pickup" name="pickup" autocomplete="street-address" required></div>
+            <div class="field" data-path-field="booking"><label for="dropoff">Delivery street address and suburb</label><input id="dropoff" name="dropoff" required></div>
+            <div class="field" data-path-field="booking"><label for="pickup-date">Preferred pickup date</label><input id="pickup-date" name="pickupDate" type="date" required></div>
+            <div class="field" data-path-field="booking"><label for="parcel">Parcel size</label><select id="parcel" name="parcel" required><option value="">Choose a size</option><option>Small — satchel or shoebox</option><option>Medium — one-person lift</option><option>Large or bulky — please confirm</option></select></div>
+            <div class="field full" data-path-field="booking"><label for="delivery-notes">Delivery notes <span>(optional)</span></label><textarea id="delivery-notes" name="deliveryNotes" placeholder="Access instructions or other non-sensitive details." data-optional></textarea></div>
+            <div class="field" data-path-field="carrier" hidden><label for="carrier-business">Carrier or business name</label><input id="carrier-business" name="carrierBusiness" autocomplete="organization"></div>
+            <div class="field" data-path-field="carrier" hidden><label for="carrier-service">Service type</label><select id="carrier-service" name="carrierService"><option value="">Choose a service</option><option>Parcel delivery</option><option>Same-day courier</option><option>Freight or bulky items</option><option>Other</option></select></div>
+            <div class="field" data-path-field="carrier" hidden><label for="carrier-area">Auckland areas covered</label><select id="carrier-area" name="carrierArea"><option value="">Choose coverage</option><option>Central Auckland</option><option>South Auckland</option><option>West Auckland</option><option>East Auckland</option><option>North Auckland</option><option>Multiple Auckland areas</option></select></div>
+            <div class="field" data-path-field="contractor" hidden><label for="contractor-area">Preferred work area</label><select id="contractor-area" name="contractorArea"><option value="">Choose an area</option><option>Central Auckland</option><option>South Auckland</option><option>West Auckland</option><option>East Auckland</option><option>North Auckland</option><option>Multiple Auckland areas</option></select></div>
+            <div class="field" data-path-field="contractor" hidden><label for="vehicle">Vehicle type</label><select id="vehicle" name="vehicle"><option value="">Choose a vehicle</option><option>Car</option><option>Van</option><option>Truck</option><option>Other</option></select></div>
+            <div class="field full" data-path-field="carrier contractor" hidden><label for="partner-notes">A little more about your interest <span>(optional)</span></label><textarea id="partner-notes" name="partnerNotes" placeholder="Availability, delivery capacity, or relevant experience." data-optional></textarea></div>
           </div>
-          <p class="form-hint">Demo form: no information is transmitted or stored. Connect a secure form service before accepting real enquiries.</p>
-          <button class="button" type="submit">Prepare enquiry <span aria-hidden="true">→</span></button>
+          <p class="form-hint">This form is a preview and isn’t connected yet. Submitting it will not send or save your details, and does not confirm a booking.</p>
+          <button class="button" type="submit" id="submit-button">Continue with delivery request <span aria-hidden="true">→</span></button>
           <div class="form-result" id="form-result" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -310,13 +310,52 @@
       }
     });
 
-    document.getElementById('quote-form').addEventListener('submit', event => {
+    const quoteForm = document.getElementById('quote-form');
+    const submitButton = document.getElementById('submit-button');
+    const pathFields = [...quoteForm.querySelectorAll('[data-path-field]')];
+    const pathLabels = {
+      booking: 'Continue with delivery request',
+      carrier: 'Continue with carrier application',
+      contractor: 'Continue with contractor application'
+    };
+    const setPath = path => {
+      quoteForm.querySelector(`input[name="path"][value="${path}"]`).checked = true;
+      pathFields.forEach(field => {
+        const visible = field.dataset.pathField.split(' ').includes(path);
+        field.hidden = !visible;
+        field.querySelectorAll('input, select, textarea').forEach(input => {
+          input.required = visible && !input.hasAttribute('data-optional');
+        });
+      });
+      submitButton.textContent = pathLabels[path] + ' →';
+      document.getElementById('form-result').classList.remove('visible');
+    };
+    quoteForm.querySelectorAll('input[name="path"]').forEach(input => {
+      input.addEventListener('change', () => setPath(input.value));
+    });
+    document.querySelectorAll('[data-select-path]').forEach(link => {
+      link.addEventListener('click', () => {
+        setPath(link.dataset.selectPath);
+        if (link.tagName === 'BUTTON') document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    const pickupDate = document.getElementById('pickup-date');
+    const today = new Date();
+    pickupDate.min = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, '0'),
+      String(today.getDate()).padStart(2, '0')
+    ].join('-');
+    setPath('booking');
+
+    quoteForm.addEventListener('submit', event => {
       event.preventDefault();
       const form = event.currentTarget;
       if (!form.reportValidity()) return;
-      const data = new FormData(form);
+      const path = new FormData(form).get('path');
       const result = document.getElementById('form-result');
-      result.textContent = `Thanks, ${data.get('name')}. This demo form is not connected yet, so your enquiry has not been sent. Please connect a secure form endpoint before launch.`;
+      const action = path === 'booking' ? 'delivery request' : path === 'carrier' ? 'carrier application' : 'contractor application';
+      result.textContent = `Preview only: your ${action} has not been sent or saved. This page needs a secure submission service before we can receive it.`;
       result.classList.add('visible');
     });
   </script>
